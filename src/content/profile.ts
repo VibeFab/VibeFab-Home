@@ -1,6 +1,6 @@
 export const profile = {
   name: '장용철',
-  role: 'Forward Deployed Engineer (Agentic AI) & Data Scientist',
+  roles: ['Forward Deployed Engineer (Agentic AI)', 'Data Scientist'],
   organization: 'TSP Center, Samsung Electronics',
   location: 'Asan, South Korea',
   email: 'jaoneol@gmail.com',

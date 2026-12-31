@@ -9,7 +9,7 @@ function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="brand" onClick={onClick}>
       <span className="brand-mark" aria-hidden="true"><i /><i /><i /><i /></span>
-      <span>Vibe<span className="brand-accent">Fab</span></span>
+      <span className="brand-wordmark">Vibe<span className="brand-accent">Fab</span></span>
     </Link>
   )
 }

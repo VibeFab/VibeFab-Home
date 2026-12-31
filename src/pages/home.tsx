@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PostCard, ProjectCard } from '@/components/content-cards'
 import { Button } from '@/components/ui/button'
+import { WaferToHbm } from '@/components/wafer-to-hbm'
 import { site } from '@/config/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { posts, projects } from '@/lib/content'
@@ -17,8 +18,11 @@ export function HomePage() {
       <section className="home-hero">
         <div className="site-container hero-inner">
           <div className="hero-copy">
-            <h1>제조 현장의 문제를<br /> <span>소프트웨어로 풉니다.</span></h1>
-            <p>반도체 제조 현장에서 배운 것과 FDE, Manufacturing Agentic AI, Vibe Coding으로 문제를 풀어가는 과정을 기록합니다.</p>
+            <h1>제조 현장의 문제를<br /> <span>SW와 AI로 풉니다.</span></h1>
+            <p>
+              <span className="brand-wordmark">Vibe</span> Coding으로 생각하고 기록하며,<br />
+              반도체 제조 <span className="brand-wordmark brand-accent">Fab</span>의 경험과 지식을 공유합니다.
+            </p>
             <div className="hero-actions">
               <Button size="lg" render={<Link to="/blog" />} nativeButton={false}>
                 블로그 읽기 <ArrowRight />
@@ -28,9 +32,7 @@ export function HomePage() {
               </Button>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="wafer"><div className="wafer-grid" /></div>
-          </div>
+          <WaferToHbm />
         </div>
       </section>
 

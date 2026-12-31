@@ -23,7 +23,7 @@ function DatedList({ entries }: { entries: { period: string; name: string }[] })
 }
 
 export function AboutPage() {
-  usePageMeta('About', `${profile.name} · ${profile.role} · ${profile.organization}, ${profile.location}`)
+  usePageMeta('About', `${profile.name} · ${profile.roles.join(' & ')} · ${profile.organization}, ${profile.location}`)
   useFragmentScroll()
 
   return (
@@ -32,10 +32,12 @@ export function AboutPage() {
         <PageHeading title="About" description={site.description} />
         <section className="about-section about-profile" aria-labelledby="profile-name">
           <img className="about-avatar" src={profileAvatar} alt="장용철 프로필 일러스트"
-            width={108} height={108} />
+            width={144} height={144} />
           <div>
             <h2 id="profile-name">{profile.name}</h2>
-            <p className="about-role" lang="en">{profile.role}</p>
+            <p className="about-role" lang="en">
+              {profile.roles.map((role) => <span key={role}>{role}</span>)}
+            </p>
             <p className="about-label" lang="en">
               {profile.organization}<br />
               {profile.location}
