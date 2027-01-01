@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, BookOpen, FolderGit2, GraduationCap } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PostCard, ProjectCard } from '@/components/content-cards'
 import { Button } from '@/components/ui/button'
@@ -25,10 +25,13 @@ export function HomePage() {
             </p>
             <div className="hero-actions">
               <Button size="lg" render={<Link to="/blog" />} nativeButton={false}>
-                블로그 읽기 <ArrowRight />
+                블로그 읽기 <BookOpen aria-hidden="true" />
+              </Button>
+              <Button size="lg" variant="outline" render={<Link to="/lectures" />} nativeButton={false}>
+                강의 참여하기 <GraduationCap aria-hidden="true" />
               </Button>
               <Button size="lg" variant="outline" render={<Link to="/projects" />} nativeButton={false}>
-                프로젝트 보기 <ArrowUpRight />
+                프로젝트 보기 <FolderGit2 aria-hidden="true" />
               </Button>
             </div>
           </div>
@@ -51,7 +54,7 @@ export function HomePage() {
             <Link className="text-link" to="/blog">모든 글 보기 <ArrowRight /></Link>
           </div>
           {latest.length ? <div className="post-grid">
-            {latest.map((post) => <PostCard key={post.slug} post={post} />)}
+            {latest.map((post) => <PostCard key={post.slug} post={post} href={`/blog/${post.slug}`} />)}
           </div> : <p className="empty-state">아직 등록된 게시글이 없습니다.</p>}
         </section>
         <section aria-labelledby="featured-projects">

@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import { parse } from 'yaml'
 import type { Plugin } from 'vite'
+import { blogCategories } from '../config/blog-categories.ts'
+import { lectureCategories } from '../config/lectures.ts'
 import type { Post, Project } from '../types/content.ts'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -52,12 +54,19 @@ function parseContent(source: string, folder: string, slug: string): Post | Proj
     body: normalized.slice(frontmatter[0].length).trim(),
   }
 
-  if (folder === 'blog') {
+  if (folder === 'blog' || folder === 'lectures') {
     if (!Array.isArray(meta.tags)) throw new Error('tags 필드에 문자열 배열이 필요합니다.')
+    const category = requiredText(meta.category, 'category')
+    if (folder === 'blog' && !blogCategories.some(({ name }) => name === category)) {
+      throw new Error(`등록되지 않은 블로그 category입니다: ${category}. 사용 가능한 값: ${blogCategories.map(({ name }) => name).join(', ')}`)
+    }
+    if (folder === 'lectures' && !lectureCategories.includes(category)) {
+      throw new Error(`강의 category는 ${lectureCategories.join(' 또는 ')} 중 하나여야 합니다.`)
+    }
     return {
       ...common,
       date: readDate(meta.date),
-      category: requiredText(meta.category, 'category'),
+      category,
       tags: [...new Set(meta.tags.map((tag: unknown) => requiredText(tag, 'tags')))],
     }
   }
@@ -75,7 +84,7 @@ export function markdownContent(): Plugin {
     async load(id) {
       const [file, query] = id.split('?')
       if (query !== 'vibefab-content') return
-      const match = /\/src\/content\/(blog|projects)\/([^/]+)\.md$/.exec(file)
+      const match = /\/src\/content\/(blog|lectures|projects)\/([^/]+)\.md$/.exec(file)
       if (!match) this.error(`${file}: 지원하지 않는 콘텐츠 경로입니다.`)
 
       const [, folder, slug] = match

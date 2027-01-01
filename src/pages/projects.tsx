@@ -6,7 +6,7 @@ import { useFragmentScroll } from '@/hooks/use-fragment-scroll'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { projects } from '@/lib/content'
 
-const description = '문제를 정의하고 설계와 구현으로 연결한 프로젝트를 소개합니다.'
+const description = '준비 중입니다.'
 
 export default function ProjectsPage() {
   usePageMeta('Projects', description)

@@ -2,7 +2,7 @@
 title: 제조 AI 에이전트에 검토 단계를 두는 이유
 date: 2026-12-22
 description: 확인된 사실, 제안, 사람의 승인을 구분하는 제조 의사결정 지원 흐름입니다.
-category: Manufacturing AI
+category: Agentic AI
 tags: [Agentic AI, 반도체]
 ---
 

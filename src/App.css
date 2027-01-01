@@ -401,6 +401,20 @@ a.category-label:hover { text-decoration: underline; }
   color: var(--muted-foreground);
   pointer-events: none;
 }
+.category-guide {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.85rem;
+  border-inline-start: 2px solid var(--site-accent);
+  padding-inline-start: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.category-guide strong {
+  margin-inline-end: 0.3rem;
+  color: var(--foreground);
+}
 .result-count {
   margin-block: 1.2rem 0.8rem;
   color: var(--muted-foreground);

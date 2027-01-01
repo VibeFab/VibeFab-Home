@@ -3,18 +3,24 @@ import { useSearchParams } from 'react-router-dom'
 import { PostCard } from '@/components/content-cards'
 import { PageHeading } from '@/components/page-heading'
 import { Button } from '@/components/ui/button'
+import { blogCategories } from '@/config/blog-categories'
 import { usePageMeta } from '@/hooks/use-page-meta'
-import { categories, filterPosts, tags } from '@/lib/content'
+import { articleSections, filterPosts, type ArticleSection } from '@/lib/content'
 
-const description = '반도체 제조, 현장 엔지니어링, AI와 소프트웨어 개발에 관한 기록입니다.'
-
-export function BlogPage() {
-  usePageMeta('Blog', description)
+export function ArticleListPage({ section }: { section: ArticleSection }) {
+  const { title, description, label, entries, categories, tags } = articleSections[section]
+  const subject = section === 'blog' ? '게시글이' : '강의가'
+  usePageMeta(title, description)
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''
-  const category = params.get('category') ?? ''
+  const requestedCategory = params.get('category') ?? ''
+  const blogCategoryName = requestedCategory === 'Manufacturing AI' ? 'Agentic AI' : requestedCategory
+  const blogCategory = section === 'blog'
+    ? blogCategories.find(({ name }) => name === blogCategoryName)
+    : undefined
+  const category = section === 'blog' ? blogCategory?.name ?? '' : requestedCategory
   const tag = params.get('tag') ?? ''
-  const results = filterPosts(query, category, tag)
+  const results = filterPosts(entries, query, category, tag)
 
   function updateFilter(key: string, value: string, replace = false) {
     const next = new URLSearchParams(params)
@@ -31,8 +37,8 @@ export function BlogPage() {
 
   return (
     <div className="site-container page-section">
-      <PageHeading title="Blog" description={description} />
-      <div className="filter-bar" role="search" aria-label="게시글 검색과 필터">
+      <PageHeading title={title} description={description} />
+      <div className="filter-bar" role="search" aria-label={`${label} 검색과 필터`}>
         <label className="search-field">
           <span>검색</span>
           <span className="search-input">
@@ -57,15 +63,21 @@ export function BlogPage() {
             {tags.map((value) => <option key={value}>{value}</option>)}
           </select>
         </label>
-        <Button variant="outline" disabled={!query && !category && !tag} onClick={resetFilters}>초기화</Button>
+        <Button variant="outline" disabled={!query && !requestedCategory && !tag} onClick={resetFilters}>초기화</Button>
       </div>
+      {blogCategory && <div className="category-guide">
+        <p>{blogCategory.description}</p>
+        <p><strong>주요 기술</strong> {blogCategory.technologies.join(', ')}</p>
+      </div>}
       <h2 className="sr-only">검색 결과</h2>
-      <p className="result-count" role="status">게시글 {results.length}개</p>
+      <p className="result-count" role="status">{label} {results.length}개</p>
       <div className="post-grid">
-        {results.map((post) => <PostCard key={post.slug} post={post} />)}
+        {results.map((post) => (
+          <PostCard key={post.slug} post={post} href={`/${section}/${post.slug}`} />
+        ))}
       </div>
       {!results.length && <p className="empty-state">
-        {query || category || tag ? '검색 조건에 맞는 게시글이 없습니다.' : '아직 등록된 게시글이 없습니다.'}
+        {query || category || tag ? `검색 조건에 맞는 ${subject} 없습니다.` : `아직 등록된 ${subject} 없습니다.`}
       </p>}
     </div>
   )
