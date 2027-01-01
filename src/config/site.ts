@@ -1,4 +1,4 @@
-import { Blocks, ChartNoAxesCombined, Cpu, Workflow } from 'lucide-react'
+import { Blocks, ChartNoAxesCombined, CodeXml, Cpu, Workflow } from 'lucide-react'
 
 export const site = {
   name: 'VibeFab',
@@ -11,9 +11,10 @@ export const site = {
     { to: '/about', label: 'About' },
   ],
   topics: [
-    { label: '반도체 제조', icon: Cpu },
+    { label: 'Semiconductor Manufacturing', icon: Cpu },
     { label: 'Forward Deployed Engineering', icon: Workflow },
-    { label: 'Manufacturing Agentic AI', icon: Blocks },
+    { label: 'VibeCoding', icon: CodeXml },
+    { label: 'Agentic AI', icon: Blocks },
     { label: 'Data Science', icon: ChartNoAxesCombined },
   ],
 }

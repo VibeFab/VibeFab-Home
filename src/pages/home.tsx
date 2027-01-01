@@ -25,7 +25,7 @@ export function HomePage() {
             </p>
             <div className="hero-actions">
               <Button size="lg" variant="outline" render={<Link to="/blog" />} nativeButton={false}>
-                Blogs
+                Blog
               </Button>
               <Button size="lg" variant="outline" render={<Link to="/lectures" />} nativeButton={false}>
                 Lectures

@@ -5,10 +5,10 @@ import { Button } from '@/components/ui/button'
 import { site } from '@/config/site'
 import { useTheme } from '@/hooks/use-theme'
 
-function Brand({ onClick, showMark = false }: { onClick?: () => void; showMark?: boolean }) {
+function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" className="brand" onClick={onClick}>
-      {showMark && <span className="brand-mark" aria-hidden="true"><i /><i /><i /><i /></span>}
+      <span className="brand-mark" aria-hidden="true"><i /><i /><i /><i /></span>
       <span className="brand-wordmark">Vibe<span className="brand-accent">Fab</span></span>
     </Link>
   )
@@ -65,7 +65,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-container footer-inner">
-        <Brand showMark />
+        <Brand />
         <p>반도체 제조, 현장 엔지니어링, 소프트웨어.</p>
         <Button variant="ghost" onClick={() => window.scrollTo(0, 0)}>
           맨 위로 <ArrowUp />
