@@ -70,9 +70,8 @@ button:disabled { cursor: default; }
   font-size: 1.25rem;
 }
 .brand-wordmark {
-  font-family: var(--font-sans);
-  font-weight: 750;
-  letter-spacing: -0.065em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   color: var(--foreground);
 }
 .brand-accent { color: var(--site-accent); }
@@ -117,23 +116,25 @@ button:disabled { cursor: default; }
 .menu-toggle, .mobile-nav { display: none; }
 
 .home-hero {
-  background: var(--site-panel);
-  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
 }
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: 'art copy';
   align-items: center;
-  gap: clamp(1rem, 2vw, 2rem);
-  min-height: 26rem;
-  padding-block: 4rem;
+  gap: clamp(2rem, 3.5vw, 3rem);
+  padding-block: clamp(2.75rem, 5.5vw, 5rem) clamp(1.25rem, 2.25vw, 2rem);
 }
 .hero-copy {
+  grid-area: copy;
+  container-type: inline-size;
   display: grid;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 .hero-copy h1 {
-  font-size: clamp(2.55rem, 4.8vw, 4.35rem);
+  font-size: min(clamp(2.7rem, 5.1vw, 4.5rem), 9.7cqi);
   font-weight: 760;
   line-height: 1.19;
   letter-spacing: -0.075em;
@@ -153,21 +154,15 @@ button:disabled { cursor: default; }
   gap: 0.65rem;
 }
 .hero-actions a {
-  height: 2.85rem;
-  padding-inline: 1rem;
+  height: 2.5rem;
+  padding-inline: 0.875rem;
+  border-radius: 999px;
+  font-weight: 400;
 }
 .hero-art {
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 37rem);
-  justify-self: center;
-}
-.hero-art::before {
-  content: '';
-  position: absolute;
-  inset: 5% 0;
-  z-index: -1;
-  background: radial-gradient(ellipse, color-mix(in oklab, var(--site-accent) 14%, transparent), transparent 72%);
+  grid-area: art;
+  display: grid;
+  place-items: center;
 }
 .hero-art img {
   display: block;
@@ -178,6 +173,7 @@ button:disabled { cursor: default; }
 .topic-list {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 0.85rem 2rem;
   padding-block: 1rem;
@@ -673,10 +669,16 @@ a.category-label:hover { text-decoration: underline; }
   .article-grid { gap: 1.5rem; }
 }
 
+@media (width > 54rem) {
+  .hero-inner {
+    width: min(100% - 3rem, 80rem);
+  }
+}
+
 @media (max-width: 54rem) {
   .hero-inner {
-    min-height: 0;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'art';
   }
 }
 
@@ -693,11 +695,6 @@ a.category-label:hover { text-decoration: underline; }
     gap: 0.25rem;
     padding-bottom: 0.7rem;
   }
-  .hero-inner {
-    gap: 1.5rem;
-    padding-block: 2.75rem 2rem;
-  }
-  .hero-copy { gap: 1rem; }
   .topic-list { gap: 0.6rem 1rem; }
   .home-content {
     padding-block: 2rem 3rem;
@@ -719,7 +716,7 @@ a.category-label:hover { text-decoration: underline; }
 
 @media (max-width: 34rem) {
   .post-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-copy h1 { font-size: clamp(2rem, 8.5vw, 2.8rem); }
+  .hero-copy h1 { font-size: min(clamp(2.15rem, 9vw, 3rem), 9.7cqi); }
   .hero-copy p { font-size: clamp(0.85rem, 4.35vw, 1.03rem); }
   .article-pagination { grid-template-columns: minmax(0, 1fr); }
   .newer-link {

@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, FolderGit2, GraduationCap } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PostCard, ProjectCard } from '@/components/content-cards'
 import { Button } from '@/components/ui/button'
@@ -18,20 +18,20 @@ export function HomePage() {
       <section className="home-hero">
         <div className="site-container hero-inner">
           <div className="hero-copy">
-            <h1>제조 현장의 문제를<br /> <span>SW와 AI로 풉니다.</span></h1>
+            <h1>제조와 기술의 접점<br /> <span>SW와 AI로 만드는 변화</span></h1>
             <p>
-              <span className="brand-wordmark">Vibe</span> Coding으로 생각하고 기록하며,<br />
-              반도체 제조 <span className="brand-wordmark brand-accent">Fab</span>의 경험과 지식을 공유합니다.
+              <span className="brand-wordmark">Vibe</span> Coding과 반도체 <span className="brand-wordmark brand-accent">Fab</span>이 만나는 곳,<br />
+              기술과 경험을 연결하는 기록.
             </p>
             <div className="hero-actions">
-              <Button size="lg" render={<Link to="/blog" />} nativeButton={false}>
-                블로그 읽기 <BookOpen aria-hidden="true" />
+              <Button size="lg" variant="outline" render={<Link to="/blog" />} nativeButton={false}>
+                Blogs
               </Button>
               <Button size="lg" variant="outline" render={<Link to="/lectures" />} nativeButton={false}>
-                강의 참여하기 <GraduationCap aria-hidden="true" />
+                Lectures
               </Button>
               <Button size="lg" variant="outline" render={<Link to="/projects" />} nativeButton={false}>
-                프로젝트 보기 <FolderGit2 aria-hidden="true" />
+                Projects
               </Button>
             </div>
           </div>

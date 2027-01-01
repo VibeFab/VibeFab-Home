@@ -1,10 +1,10 @@
-import illustration from '@/assets/wafer-to-hbm-v2.webp'
+import illustration from '@/assets/hbm-production-analytics-v2.webp'
 
 export function WaferToHbm() {
   return (
     <figure className="hero-art">
-      <img src={illustration} width={1200} height={800}
-        alt="웨이퍼에서 분리한 세 개의 다이가 곡선 화살표를 따라 반도체 패키지의 HBM 스택으로 이어지는 모습"
+      <img src={illustration} width={1440} height={720}
+        alt="HBM 생산 데이터가 분석 대시보드로 전송되어 공정 이상을 표시하고, 하단에는 워터폴·생키·군집형 산점도가 나란히 있는 모습"
         fetchPriority="high" />
     </figure>
   )
