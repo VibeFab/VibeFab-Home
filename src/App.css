@@ -116,7 +116,7 @@ button:disabled { cursor: default; }
 .menu-toggle, .mobile-nav { display: none; }
 
 .home-hero {
-  background: var(--background);
+  background: var(--site-panel);
   color: var(--foreground);
 }
 .hero-inner {
@@ -135,7 +135,7 @@ button:disabled { cursor: default; }
 }
 .hero-copy h1 {
   font-size: min(clamp(2.7rem, 5.1vw, 4.5rem), 9.7cqi);
-  font-weight: 760;
+  font-weight: 800;
   line-height: 1.19;
   letter-spacing: -0.075em;
   word-break: keep-all;
